@@ -1,0 +1,48 @@
+# Which three Tube stations should be studied for step-free access?
+
+Transport for London (TfL) can study three stations on the Central and Piccadilly lines. This project recommends which three, using five figures.
+
+**Recommendation: Bethnal Green, Leytonstone and Notting Hill Gate.** Step-free access there would help about 74,000 people who have no other step-free station within 1 km, including 9,400 disabled people.
+
+![Map of the three recommended stations](figures/figure5.png)
+
+## The five figures
+
+| | Question | Answer | Made in |
+|---|---|---|---|
+| 1 | Which stations have no step-free access? | 46 of 101 have none, and no plans for it | Python |
+| 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Power BI |
+| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green are | Power BI |
+| 4 | Where would access help the most people? | At the three recommended stations | Python |
+| 5 | Which three, and why? | The map above | Python |
+
+![Figure 1: which stations have step-free access](figures/figure1.png)
+![Figure 4: who would gain access](figures/figure4.png)
+
+Figures 2 and 3 are made in Power BI and appear in `report.pdf` once it is built. See [powerbi/README.md](powerbi/README.md).
+
+## How the stations were chosen
+
+1. Start with all 101 stations on the two lines.
+2. Remove those that are fully or partly step-free, and those where TfL already has a study or a scheme. That leaves 46.
+3. For each, count the people who live within 1 km and have no other step-free station within 1 km, now or planned.
+4. Recommend the three with the most people, and check them against footfall and weekend use.
+
+## Limits
+
+- **Distance:** 1 km is a straight line, not a walking route. Using 1.2 km gives the same three stations. At 800 m, Mile End replaces Leytonstone.
+- **National Rail:** these stations count as step-free only when all their platforms are.
+- **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only people more than 1 km from any step-free station are counted.
+- **One line:** all three stations are on the Central line. Northfields is the best option on the Piccadilly line.
+- **Cost:** this is not assessed. That is what a feasibility study is for.
+
+## Rebuild it
+
+```
+pip3 install -r requirements.txt
+python3 build.py
+```
+
+To test other stations, change `PICKS` in `src/common.py`, then update Figures 2 and 3 and their titles.
+
+Sources and column definitions are in [data/README.md](data/README.md).
