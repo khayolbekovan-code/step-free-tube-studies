@@ -1,4 +1,4 @@
-"""Build the five-page report.  Usage: python3 build.py
+"""Build the five-page report.  Usage: uv run python build.py
 
 Figures 1, 4 and 5 are drawn here in Python. Figures 2 and 3 are made in Power BI.
 Save them as powerbi/figure2.png and powerbi/figure3.png (screenshots are fine),

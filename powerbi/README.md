@@ -47,4 +47,4 @@ Button names can differ slightly between versions of Power BI.
 
 ## Build the report
 
-In a terminal in the main folder, run `python3 build.py`. It creates `report.pdf`, with all five figures in order.
+In a terminal in the main folder, run `uv run python build.py`. It creates `report.pdf`, with all five figures in order.

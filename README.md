@@ -38,10 +38,14 @@ Figures 2 and 3 are made in Power BI and appear in `report.pdf` once it is built
 
 ## Rebuild it
 
+This project uses [uv](https://docs.astral.sh/uv/), which creates the Python environment for you. In a terminal in this folder, run:
+
+```bash
+uv sync --locked
+uv run python build.py
 ```
-pip3 install -r requirements.txt
-python3 build.py
-```
+
+The first command sets up Python 3.12 and the exact package versions in `uv.lock`. The second draws Figures 1, 4 and 5, and builds `report.pdf` once Figures 2 and 3 are in the `powerbi` folder.
 
 To test other stations, change `PICKS` in `src/common.py`, then update Figures 2 and 3 and their titles.
 
