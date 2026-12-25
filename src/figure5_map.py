@@ -21,7 +21,7 @@ for q in(CEN,EAL,HAI): ln(q,CC)
 for q in(PIC,T4,UXB): ln(q,PC)
 f=df[df.group=="free"];ax.scatter(f.lon,f.lat,s=50,color=BLUE,ec=SURF,lw=1,zorder=4)
 r=df[df.group!="free"].drop(PICKS);ax.scatter(r.lon,r.lat,s=9,color=SURF,ec="#6d6c66",lw=.8,zorder=3)
-WHY={"Bethnal Green":("Helps the most residents of any candidate",(.045,51.462)),"Leytonstone":("2.4 km from the nearest step-free station",(.05,51.541)),"Northfields":("A quieter station in west London",(-.40,51.433)),
+WHY={"Bethnal Green":("Helps more residents than any other",(.065,51.462)),"Leytonstone":("2.4 km from any step-free station",(.072,51.541)),"Northfields":("A quieter station in west London",(-.40,51.433)),
  "Notting Hill Gate":("Busiest of the three, and busy all week",(-.375,51.436))}
 for i,s in enumerate(PICKS,1):
     q=df.loc[s];ax.add_patch(Ellipse((q.lon,q.lat),2*kx,2*ky,fc=(.89,.29,.28,.25),ec=RED,lw=2.8,zorder=5))
