@@ -2,7 +2,7 @@
 from common import *
 import matplotlib.pyplot as plt
 n=df.group.value_counts()
-fig,ax=plt.subplots(figsize=(14.5,10.6),facecolor=SURF);fig.subplots_adjust(left=.025,right=.985,top=.815,bottom=.05);ax.axis("off")
+fig,ax=plt.subplots(figsize=(14.5,10.6),facecolor=SURF);fig.subplots_adjust(left=.025,right=.985,top=.815,bottom=.065);ax.axis("off")
 ax.set_xlim(0,4);ax.set_ylim(38.4,-1.8)
 STY={"free":dict(marker="o",color=BLUE,markerfacecolor=BLUE),"partial":dict(marker="o",color=BLUE,markerfacecolor=SURF),"programme":dict(marker="o",color=AMBER,markerfacecolor=AMBER),"gap":dict(marker="s",color=RED,markerfacecolor=RED)}
 NOTE={"D":"one direction only","O":"other lines only"}
@@ -24,5 +24,5 @@ header(fig,.03,.975,f"{n['gap']} of {len(df)} stations have no step-free access 
 from matplotlib.lines import Line2D
 k=[Line2D([],[],ls="",ms=11,mew=2,**STY[g]) for g in("gap","programme","partial","free")]
 fig.legend(k,[f"No access, no plans ({n['gap']})",f"TfL is planning or building it ({n['programme']})",f"Only partly step-free ({n['partial']})",f"Step-free ({n['free']})"],loc="upper left",bbox_to_anchor=(.02,.905),ncol=4,frameon=False,fontsize=12.5,handletextpad=.3,columnspacing=2.2)
-fig.text(.03,.018,"Stations on two branches are listed twice but counted once. “No plans” means no scheme announced by Dec 2026.\nSource: TfL station data feed, 20 Oct 2026; TfL Unified API; TfL and council announcements.",fontsize=9.5,color=INK2,linespacing=1.35)
+fig.text(.03,.018,"Stations on two branches are listed twice but counted once. “No plans” means no scheme announced by Dec 2026.\nSource: TfL station data feed, 20 Oct 2026; TfL Unified API; TfL and council announcements.",fontsize=11.5,color=INK2,linespacing=1.35)
 save(fig,"figure1")

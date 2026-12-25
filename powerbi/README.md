@@ -23,7 +23,7 @@ Button names can differ slightly between versions of Power BI.
    - Legend: off
 8. Add this text:
    - **Title:** Only Notting Hill Gate has recovered as well as the Tube overall
-   - **Subtitle:** Entries and exits, with 2019 set to 100. Red: this station. Grey: all Tube stations. Bethnal Green and Leytonstone are chosen for the people they would help, not for growth.
+   - **Subtitle:** Entries and exits, with 2019 set to 100. Red: this station. Grey: all Tube stations. Bethnal Green and Leytonstone are chosen for the residents they would help, not for growth.
    - **Text box at the bottom:** Source: TfL Annual Station Counts, 2017 to 2025. TfL changed its counting method in 2024, after most of the fall.
 9. Save the report. Take a screenshot of the whole figure (Cmd + Shift + 4) and save it in this folder as `figure2.png`.
 

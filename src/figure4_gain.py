@@ -1,30 +1,33 @@
-"""Figure 4: people who gain access next to how busy each station is, on the same rows."""
+"""Figure 4: residents who gain access, disabled residents, and how busy each station is, on the same rows."""
 from common import *
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 gap=df[df.group=="gap"];rest=[s for s in short.index if s not in PICKS][:5]
-busy=list(gap.sort_values("annual_2025",ascending=False).index[:4]);assert (gap.new_firm[busy]==0).all()   # the title depends on this
+busy=list(gap.sort_values("annual_2025",ascending=False).index[:4]);assert (gap.new_firm[busy]==0).all()   # the note in the chart depends on this
 blocks=[("Recommended",sorted(PICKS,key=lambda s:-df.new_firm[s])),("Next best",rest),("Busiest four",busy)]
-fig,(a,b)=plt.subplots(1,2,figsize=(14,9.4),sharey=True,facecolor=SURF,gridspec_kw=dict(width_ratios=[1.15,1],wspace=.06));fig.subplots_adjust(left=.285,right=.965,top=.79,bottom=.11)
-y=0;ticks=[];names=[]
+fig,axs=plt.subplots(1,3,figsize=(15,9.8),sharey=True,facecolor=SURF,gridspec_kw=dict(width_ratios=[1.15,.8,1],wspace=.07));fig.subplots_adjust(left=.255,right=.975,top=.79,bottom=.15)
+a,d,b=axs;y=0;ticks=[];names=[]
 for t,ss in blocks:
-    fig_y=y+(len(ss)-1)/2
-    a.text(-.645,fig_y,t,transform=a.get_yaxis_transform(),fontsize=13,fontweight="bold",va="center",ha="left",color="#b3282d" if t=="Recommended" else INK,linespacing=1.2)
+    rec=t=="Recommended";c=RED if rec else "#bdbcb3";w="bold" if rec else "normal"
+    a.text(-.70,y+(len(ss)-1)/2,t,transform=a.get_yaxis_transform(),fontsize=13.5,fontweight="bold",va="center",color="#b3282d" if rec else INK)
+    if ss is busy:
+        for ax,x1 in((a,1),(d,.97)): ax.add_patch(Rectangle((0,y-.45),x1,len(ss)-.1,transform=ax.get_yaxis_transform(),fc="#f1f0ea",ec="none",zorder=0,clip_on=False))
+        a.text(.16,y+1.5,"Not a priority: every resident\nwithin 1 km already has a\nstep-free station nearby",transform=a.get_yaxis_transform(),fontsize=13,fontweight="bold",va="center",linespacing=1.35)
     for s in ss:
-        r=df.loc[s];c=RED if t=="Recommended" else "#bdbcb3";w="bold" if t=="Recommended" else "normal"
-        a.barh(y,r.new_firm/1e3,color=c,height=.68);b.barh(y,r.annual_2025/1e6,color=c,height=.68)
-        a.text(r.new_firm/1e3+.4,y,f"{round(r.new_firm,-2):,.0f}" if r.new_firm else "0: everyone nearby already has one",va="center",fontsize=12,fontweight=w)
-        b.text(r.annual_2025/1e6+.8,y,f"{r.annual_2025/1e6:.1f}m",va="center",fontsize=12,fontweight=w)
+        r=df.loc[s]
+        for ax,v,lab,pad in((a,r.new_firm/1e3,f"{round(r.new_firm,-2):,.0f}",.4),(d,r.new_firm_disabled/1e3,f"{round(r.new_firm_disabled,-2):,.0f}",.06),(b,r.annual_2025/1e6,f"{r.annual_2025/1e6:.1f}m",.9)):
+            ax.barh(y,v,color=c,height=.68);ax.text(v+pad,y,lab,va="center",fontsize=12.5,fontweight=w)
         ticks.append(y);names.append(s);y+=1
     y+=.8
-for ax,m,h in((a,31,"People who would gain a\nstep-free station within 1 km"),(b,60,"Entries and exits\nin 2025")):
+for ax,m,h in((a,32,"Residents who would gain a\nstep-free station within 1 km"),(d,4.9,"Of those,\ndisabled residents"),(b,64,"Passenger entries\nand exits in 2025")):
     ax.set_facecolor(SURF);ax.set_xlim(0,m);ax.set_xticks([]);ax.tick_params(length=0);ax.spines["bottom"].set_visible(False);ax.set_title(h,loc="left",fontsize=13.5,fontweight="bold",pad=10,linespacing=1.25)
-a.set_ylim(y-1.2,-.6);a.set_yticks(ticks,names,fontsize=12.5)
+a.set_ylim(y-1.2,-.6);a.set_yticks(ticks,names,fontsize=13)
 for l in a.get_yticklabels(): l.set_fontweight("bold" if l.get_text() in PICKS else "normal")
 p=df.loc[PICKS]
-header(fig,.03,.975,"The three recommended stations would help the most people" if PICKS_ARE_TOP else "What each study would add",
- f"Together about {p.new_firm.sum()/1e3:.0f},000 people, including {round(p.new_firm_disabled.sum(),-2):,.0f} disabled people. The four busiest would help nobody new.",size=21,gap=.042)
+header(fig,.03,.975,"The three recommended stations would help the most residents" if PICKS_ARE_TOP else "What each study would add",
+ f"Together about {p.new_firm.sum()/1e3:.0f},000 residents, including {round(p.new_firm_disabled.sum(),-2):,.0f} disabled residents. The four busiest would help nobody new.",size=21,gap=.042)
 rob=" Using 1.2 km gives the same top three; at 800 m, Mile End replaces Leytonstone." if set(PICKS)=={"Bethnal Green","Leytonstone","Notting Hill Gate"} else ""
 fig.text(.03,.02,"Counts residents with no other step-free station within 1 km (straight line), now or in announced plans."+rob+"\n"
  "Shows 12 of the 46 stations with no access and no plans. Disabled: under the Equality Act.\n"
- "Source: Census 2021 (ONS, Nomis); TfL station data feed, 20 Oct 2026; National Rail station pages, Dec 2026; TfL Annual Station Counts 2025.",fontsize=9.5,color=INK2,linespacing=1.35)
+ "Source: Census 2021 (ONS, Nomis); TfL station data feed, 20 Oct 2026; National Rail station pages, Dec 2026; TfL Annual Station Counts 2025.",fontsize=11,color=INK2,linespacing=1.35)
 save(fig,"figure4")
