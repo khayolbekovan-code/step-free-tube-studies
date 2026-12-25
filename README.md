@@ -11,15 +11,17 @@ Transport for London (TfL) can study three stations on the Central and Piccadill
 | | Question | Answer | Made in |
 |---|---|---|---|
 | 1 | Which stations have no step-free access? | 46 of 101 have none, and no plans for it | Python |
-| 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Power BI |
-| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green are | Power BI |
+| 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Python |
+| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green are | Python |
 | 4 | Where would access help the most residents? | At the three recommended stations | Python |
 | 5 | Which three, and why? | The map above | Python |
 
 ![Figure 1: which stations have step-free access](figures/figure1.png)
+![Figure 2: footfall since 2017](figures/figure2.png)
+![Figure 3: weekend use compared with weekdays](figures/figure3.png)
 ![Figure 4: who would gain access](figures/figure4.png)
 
-Figures 2 and 3 are made in Power BI and appear in `report.pdf` once it is built. See [powerbi/README.md](powerbi/README.md).
+All five are in [report.pdf](report.pdf), one per page. Power BI versions of Figures 2 and 3 can replace the Python ones: see [powerbi/README.md](powerbi/README.md).
 
 ## How the stations were chosen
 
@@ -46,8 +48,8 @@ uv sync --locked
 uv run python build.py
 ```
 
-The first command sets up Python 3.12 and the exact package versions in `uv.lock`. The second draws Figures 1, 4 and 5, and builds `report.pdf` once Figures 2 and 3 are in the `powerbi` folder.
+The first command sets up Python 3.12 and the exact package versions in `uv.lock`. The second draws the figures and builds `report.pdf`.
 
-To test other stations, change `PICKS` in `src/common.py`, then update Figures 2 and 3 and their titles.
+To test other stations, change `PICKS` in `src/common.py`, then check that the titles of Figures 2 and 3 still hold.
 
 Sources and column definitions are in [data/README.md](data/README.md).

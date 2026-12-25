@@ -1,6 +1,6 @@
 # How to make Figures 2 and 3 in Power BI
 
-These steps use Power BI in the browser, so they work on a Mac. `target_figure2.png` and `target_figure3.png` show what to aim for. They are guides only, so do not submit them.
+These steps use Power BI in the browser, so they work on a Mac. This step is optional: `figures/figure2.png` and `figures/figure3.png` are Python versions, and they show what to aim for. If you save Power BI versions in this folder, the report uses those instead.
 
 Button names can differ slightly between versions of Power BI.
 
