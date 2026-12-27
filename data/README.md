@@ -8,7 +8,7 @@
 | `lat`, `lon` | Average position of the station's mapped points |
 | `status` | F = every Central/Piccadilly platform is step-free from the street; D = some platforms on these lines are; O = only other lines are; W = manual wheelchairs only (counted as step-free when measuring distances); N = none |
 | `annual_2019`, `annual_2025` | Annualised entries and exits |
-| `mon`, `midweek`, `fri`, `sat`, `sun` | Typical daily entries and exits, autumn 2025 (midweek = Tuesday to Thursday average) |
+| `mon`, `midweek`, `fri`, `sat`, `sun` | TfL's "typical" daily entries and exits, 2025 (midweek = Tuesday to Thursday average) |
 | `pop_1km` | Residents within 1 km |
 | `new_today` | Of those, residents with no step-free station within 1 km (Leyton, due spring 2027, counts as step-free) |
 | `new_firm` | Of those, residents still without one if every announced scheme were built, including the funded lifts at Kew Bridge |

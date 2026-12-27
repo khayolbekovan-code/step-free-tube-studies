@@ -40,9 +40,9 @@ Button names can differ slightly between versions of Power BI.
    - Data labels: on
    - X-axis, gridlines and legend: off
 5. Add this text:
-   - **Title:** Notting Hill Gate and Bethnal Green are busy all week
+   - **Title:** Notting Hill Gate and Bethnal Green hold up best at weekends
    - **Subtitle:** How an average weekend day compares with an average weekday in 2025 (%). Red: recommended. Grey: next best.
-   - **Text box at the bottom:** the two lines at the bottom of `figures/figure3.png`
+   - **Text box at the bottom:** the three lines at the bottom of `figures/figure3.png`
 6. Save the report. Take a screenshot and save it in this folder as `figure3.png`.
 
 ## Build the report

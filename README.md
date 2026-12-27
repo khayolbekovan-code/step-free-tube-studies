@@ -12,7 +12,7 @@ Transport for London (TfL) can study three stations on the Central and Piccadill
 |---|---|---|---|
 | 1 | Which stations have no step-free access? | 47 of 101 have none, and no plans for it | Python |
 | 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Python |
-| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green are | Python |
+| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green hold up best | Python |
 | 4 | Where would access help the most residents? | At the three recommended stations | Python |
 | 5 | Which three, and why? | The map above | Python |
 
