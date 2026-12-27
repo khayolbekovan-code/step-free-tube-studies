@@ -37,13 +37,13 @@ l1="They help the most residents who have no other\n    step-free station nearby
 l2="Each one helps a different area." if NO_OVERLAP else "Some of their areas overlap."
 ax.text(-.522,51.684,f"1. {l1}\n2. {l2}\n3. TfL has announced no plans for any of them.",fontsize=12.5,va="top",linespacing=1.45,zorder=9)
 h=[Line2D([],[],ls="",marker="o",ms=13,mfc=(.89,.29,.28,.25),mec=RED,mew=2.4),Line2D([],[],ls="",marker="o",ms=8,color=BLUE),Rectangle((0,0),1,1,fc=SHADE),Line2D([],[],color=CC,lw=2.8),Line2D([],[],color=PC,lw=2.8)]
-lg=ax.legend(h,["Within 1 km of a recommended station","Already step-free","Many residents with no step-free\nstation within 1 km","Central line","Piccadilly line"],loc="lower left",bbox_to_anchor=(.452,.01),facecolor="white",edgecolor="none",framealpha=.95,fontsize=12,labelspacing=.6);lg.set_zorder(9)
+lg=ax.legend(h,["Within 1 km of a recommended station","Already step-free","Gap areas: many residents have no\nstep-free station within 1 km","Central line","Piccadilly line"],loc="lower left",bbox_to_anchor=(.452,.01),facecolor="white",edgecolor="none",framealpha=.95,fontsize=12,labelspacing=.6);lg.set_zorder(9)
 x0=.135;ax.plot([x0,x0+5*kx],[51.415]*2,color=INK,lw=2,zorder=9);ax.text(x0+2.5*kx,51.419,"5 km",ha="center",fontsize=11,zorder=9)
 ax.annotate("N",(.243,51.694),(.243,51.676),ha="center",fontsize=12,arrowprops=dict(arrowstyle="->",color=INK))
 ax.set_xlim(-.535,.262);ax.set_ylim(51.405,51.705);ax.set_aspect(AR);ax.set_xticks([]);ax.set_yticks([])
 for sp in ax.spines.values(): sp.set_visible(False)
 p=df.loc[PICKS]
 header(fig,.02,.975,f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help {p.new_firm.sum():,.0f} residents, including {p.new_firm_disabled.sum():,.0f} disabled residents",size=22,gap=.045)
-fig.text(.02,.016,"Shaded: squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line),\nshown near the two lines only. Small white dots: other stations.\n"
+fig.text(.02,.016,"Gap areas are squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line), shown near the two lines only. They show where access\nis missing, not the exact area each station would help. Small white dots: other stations.\n"
  "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4.",fontsize=11,color=INK2,linespacing=1.35)
 save(fig,"figure5")

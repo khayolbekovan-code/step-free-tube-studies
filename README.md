@@ -10,7 +10,7 @@ Transport for London (TfL) can study three stations on the Central and Piccadill
 
 | | Question | Answer | Made in |
 |---|---|---|---|
-| 1 | Which stations have no step-free access? | 46 of 101 have none, and no plans for it | Python |
+| 1 | Which stations have no step-free access? | 47 of 101 have none, and no plans for it | Python |
 | 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Python |
 | 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green are | Python |
 | 4 | Where would access help the most residents? | At the three recommended stations | Python |
@@ -26,7 +26,7 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 ## How the stations were chosen
 
 1. Start with all 101 stations on the two lines.
-2. Remove those that are fully or partly step-free, and those where TfL already has a study or a scheme. That leaves 46.
+2. Remove those that are fully or partly step-free, and those where TfL already has a study or a scheme. That leaves 47.
 3. For each, count the residents within 1 km who have no other step-free station within 1 km, now or planned.
 4. Recommend the three with the most residents, and check them against footfall and weekend use.
 
@@ -34,6 +34,8 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 
 - **Distance:** 1 km is a straight line, not a walking route. Using 1.2 km gives the same three stations. At 800 m, Mile End replaces Leytonstone. Bethnal Green and Notting Hill Gate stay in the top three at all three distances.
 - **No double counting:** the three stations are at least 6 km apart, so no resident is counted twice.
+- **Estimates:** residents are counted by census area (LSOA). A whole area is counted in or out by its centre.
+- **Station checks:** the access status of all 101 stations was checked against TfL's step-free Tube guide (December 2026). Two were corrected: West Ruislip and Hounslow West.
 - **National Rail:** these stations count as step-free only when all their platforms are.
 - **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only residents more than 1 km from any step-free station are counted.
 - **One line:** all three stations are on the Central line. Northfields is the best option on the Piccadilly line.

@@ -5,7 +5,7 @@ n=df.group.value_counts()
 fig,ax=plt.subplots(figsize=(14.5,10.6),facecolor=SURF);fig.subplots_adjust(left=.025,right=.985,top=.815,bottom=.08);ax.axis("off")
 ax.set_xlim(0,4);ax.set_ylim(38.4,-1.8)
 STY={"free":dict(marker="o",color=BLUE,markerfacecolor=BLUE),"partial":dict(marker="o",color=BLUE,markerfacecolor=SURF),"programme":dict(marker="o",color=AMBER,markerfacecolor=AMBER),"gap":dict(marker="s",color=RED,markerfacecolor=RED)}
-NOTE={"D":"one direction only","O":"other lines only"}
+NOTE={"D":"one direction only","O":"other lines only","W":"manual wheelchairs only"}
 def strip(col,y0,seq,title):
     x=col+.045
     ax.text(col+.02,y0-1.2,title,fontsize=13,fontweight="bold",va="center");ax.plot([x,x],[y0,y0+len(seq)-1],color="#cfcec6",lw=4,zorder=1)
@@ -24,5 +24,5 @@ header(fig,.03,.975,f"{n['gap']} of {len(df)} stations have no step-free access 
 from matplotlib.lines import Line2D
 k=[Line2D([],[],ls="",ms=11,mew=2,**STY[g]) for g in("gap","programme","partial","free")]
 fig.legend(k,[f"No access, no plans ({n['gap']})",f"TfL is planning or building it ({n['programme']})",f"Only partly step-free ({n['partial']})",f"Step-free ({n['free']})"],loc="upper left",bbox_to_anchor=(.02,.905),ncol=4,frameon=False,fontsize=12.5,handletextpad=.3,columnspacing=2.2)
-fig.text(.03,.018,"Stations on two branches are listed twice but counted once. “No plans” means no scheme announced by Dec 2026.\nA station counts as step-free only if lifts, ramps or level paths link the street to all its Central or Piccadilly platforms.\nSource: TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); TfL and council announcements.",fontsize=11.5,color=INK2,linespacing=1.35)
+fig.text(.03,.018,"Stations on two branches are listed twice but counted once. “No plans” means no scheme announced by Dec 2026.\nA station counts as step-free only if lifts, ramps or level paths link the street to all its Central or Piccadilly platforms.\nSource: TfL station data feed, 20 Oct 2026 (api.tfl.gov.uk), checked against TfL’s step-free Tube guide, Dec 2026; TfL and council announcements.",fontsize=11.5,color=INK2,linespacing=1.35)
 save(fig,"figure1")

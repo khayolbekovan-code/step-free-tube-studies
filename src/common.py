@@ -25,7 +25,7 @@ df=pd.read_csv(DATA/"stations.csv").set_index("station")
 def group(r):
     if r.status=="F": return "free"
     if r.name in PROGRAMME: return "programme"
-    return "partial" if r.status in("D","O") else "gap"
+    return "partial" if r.status in("D","O","W") else "gap"
 df["group"]=df.apply(group,axis=1)
 df["change"]=df.annual_2025/df.annual_2019-1
 df["weekday"]=(df.mon+3*df.midweek+df.fri)/5

@@ -6,7 +6,7 @@
 |---|---|
 | `line` | C = Central, P = Piccadilly, CP = both |
 | `lat`, `lon` | Average position of the station's mapped points |
-| `status` | F = every Central/Piccadilly platform is step-free from the street; D = some platforms on these lines are; O = only other lines are; N = none |
+| `status` | F = every Central/Piccadilly platform is step-free from the street; D = some platforms on these lines are; O = only other lines are; W = manual wheelchairs only (counted as step-free when measuring distances); N = none |
 | `annual_2019`, `annual_2025` | Annualised entries and exits |
 | `mon`, `midweek`, `fri`, `sat`, `sun` | Typical daily entries and exits, autumn 2025 (midweek = Tuesday to Thursday average) |
 | `pop_1km` | Residents within 1 km |
@@ -30,6 +30,7 @@ Other files:
 
 - **Footfall:** [TfL Annual Station Counts](https://crowding.data.tfl.gov.uk/), 2017 to 2025 (2025 is version 8.2)
 - **Step-free routes:** [TfL station data feed](https://api.tfl.gov.uk/stationdata/tfl-stationdata-detailed.zip), 20 October 2026. A platform counts as step-free if lifts, ramps and level paths connect it to the street.
+- **Check on station status:** [TfL step-free Tube guide](https://content.tfl.gov.uk/step-free-tube-guide-map.pdf), December 2026
 - **National Rail step-free categories:** [National Rail station pages](https://www.nationalrail.co.uk/stations/), read on 25 December 2026
 - **Route order:** [TfL Unified API](https://api.tfl.gov.uk/)
 - **Residents and disability:** Census 2021 table TS038, by LSOA, from [Nomis](https://www.nomisweb.co.uk/)
