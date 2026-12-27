@@ -26,7 +26,7 @@ WHY={"Bethnal Green":("Helps more residents than any other",(.065,51.462)),"Leyt
 for i,s in enumerate(PICKS,1):
     q=df.loc[s];ax.add_patch(Ellipse((q.lon,q.lat),2*kx,2*ky,fc=(.89,.29,.28,.25),ec=RED,lw=2.8,zorder=5))
     why,(x,y)=WHY.get(s,("",(q.lon+.04,q.lat-.05)))
-    ax.annotate(f"$\\bf{{{i}.\\ {s.replace(' ',chr(92)+' ')}}}$\n{why}\n{round(q.new_firm,-2):,.0f} residents gain access,\n{round(q.new_firm_disabled,-2):,.0f} of them disabled",(q.lon,q.lat),(x,y),fontsize=13,va="center",linespacing=1.4,zorder=8,
+    ax.annotate(f"$\\bf{{{i}.\\ {s.replace(' ',chr(92)+' ')}}}$\n{why}\n{q.new_firm:,.0f} residents gain access,\n{q.new_firm_disabled:,.0f} of them disabled",(q.lon,q.lat),(x,y),fontsize=13,va="center",linespacing=1.4,zorder=8,
         bbox=dict(boxstyle="round,pad=.55",fc="white",ec=RED,lw=1.8),arrowprops=dict(arrowstyle="-",color=RED,lw=1.8,shrinkB=9))
     ax.scatter(q.lon,q.lat,s=270,color=RED,ec="white",lw=2,zorder=9);ax.annotate(str(i),(q.lon,q.lat),ha="center",va="center_baseline",color="white",fontweight="bold",fontsize=12.5,zorder=10)
 l=df.loc[PICKS[1]];ax.text(l.lon-1.12*kx,l.lat+.75*ky,"1 km",ha="right",va="center",fontsize=12,fontweight="bold",color="#b3282d",zorder=9,path_effects=halo())
@@ -43,7 +43,7 @@ ax.annotate("N",(.243,51.694),(.243,51.676),ha="center",fontsize=12,arrowprops=d
 ax.set_xlim(-.535,.262);ax.set_ylim(51.405,51.705);ax.set_aspect(AR);ax.set_xticks([]);ax.set_yticks([])
 for sp in ax.spines.values(): sp.set_visible(False)
 p=df.loc[PICKS]
-header(fig,.02,.975,f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help about {p.new_firm.sum()/1000:.0f},000 residents, including {round(p.new_firm_disabled.sum(),-2):,.0f} disabled residents",size=22,gap=.045)
+header(fig,.02,.975,f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help {p.new_firm.sum():,.0f} residents, including {p.new_firm_disabled.sum():,.0f} disabled residents",size=22,gap=.045)
 fig.text(.02,.016,"Shaded: squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line),\nshown near the two lines only. Small white dots: other stations.\n"
- "Source: Census 2021 (ONS, Nomis); TfL station data feed, 20 Oct 2026; National Rail station pages, Dec 2026; TfL Unified API; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act.",fontsize=11,color=INK2,linespacing=1.35)
+ "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4.",fontsize=11,color=INK2,linespacing=1.35)
 save(fig,"figure5")

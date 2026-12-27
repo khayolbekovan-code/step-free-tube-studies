@@ -2,7 +2,7 @@
 
 Transport for London (TfL) can study three stations on the Central and Piccadilly lines. This project recommends which three, using five figures.
 
-**Recommendation: Bethnal Green, Leytonstone and Notting Hill Gate.** Step-free access there would help about 74,000 residents who have no other step-free station within 1 km, including 9,400 disabled residents.
+**Recommendation: Bethnal Green, Leytonstone and Notting Hill Gate.** Step-free access there would help 74,231 residents who have no other step-free station within 1 km, including 9,368 disabled residents.
 
 ![Map of the three recommended stations](figures/figure5.png)
 
@@ -32,7 +32,8 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 
 ## Limits
 
-- **Distance:** 1 km is a straight line, not a walking route. Using 1.2 km gives the same three stations. At 800 m, Mile End replaces Leytonstone.
+- **Distance:** 1 km is a straight line, not a walking route. Using 1.2 km gives the same three stations. At 800 m, Mile End replaces Leytonstone. Bethnal Green and Notting Hill Gate stay in the top three at all three distances.
+- **No double counting:** the three stations are at least 6 km apart, so no resident is counted twice.
 - **National Rail:** these stations count as step-free only when all their platforms are.
 - **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only residents more than 1 km from any step-free station are counted.
 - **One line:** all three stations are on the Central line. Northfields is the best option on the Piccadilly line.
