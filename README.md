@@ -42,7 +42,7 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 - **National Rail:** these stations count as step-free only when all their platforms are.
 - **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only residents more than 1 km from any step-free station are counted.
 - **One line:** all three stations are on the Central line. Northfields is the best option on the Piccadilly line.
-- **Disabled residents:** counting only them, Gants Hill (2,381) would rank third, just ahead of Notting Hill Gate (2,233). Notting Hill Gate is recommended because it helps more residents overall and is much busier.
+- **Disabled residents:** counting only them, Gants Hill (2,381), Southgate (2,336) and Northfields (2,271) would rank just ahead of Notting Hill Gate (2,233). Notting Hill Gate is recommended because it helps more residents overall and is much busier.
 - **Cost:** this is not assessed. That is what a feasibility study is for.
 
 ## Rebuild it
