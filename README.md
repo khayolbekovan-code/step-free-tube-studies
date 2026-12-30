@@ -4,6 +4,8 @@ Transport for London (TfL) can study three stations on the Central and Piccadill
 
 **Recommendation: Bethnal Green, Leytonstone and Notting Hill Gate.** Step-free access there would help 74,231 residents who have no other step-free station within 1 km, including 9,368 disabled residents.
 
+**Report:** [report.pdf](report.pdf) · **Code and data:** https://github.com/khayolbekovan-code/step-free-tube-studies
+
 ## The five figures
 
 | | Question | Answer | Made in |
