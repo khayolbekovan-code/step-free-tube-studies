@@ -2,7 +2,7 @@
 from common import *
 import matplotlib.pyplot as plt
 t=pd.read_csv(DATA/"powerbi_figure2.csv");w=pd.read_csv(DATA/"powerbi_figure3.csv").sort_values("weekend_change_pct")
-fig,axs=plt.subplots(1,3,figsize=(14,7),sharey=True,facecolor=SURF);fig.subplots_adjust(left=.062,right=.975,top=.75,bottom=.17,wspace=.08)
+fig,axs=plt.subplots(1,3,figsize=(14,7),sharey=True,facecolor=SURF);fig.subplots_adjust(left=.062,right=.975,top=.75,bottom=.19,wspace=.08)
 for ax,(s,g) in zip(axs,t.groupby("station",sort=False)):
     ax.set_facecolor(SURF)
     for k,c,z in(("All Tube stations","#b9b8b0",1),("This station",RED,2)):
@@ -10,7 +10,7 @@ for ax,(s,g) in zip(axs,t.groupby("station",sort=False)):
         ax.text(2025.2,v+(3 if v>o else -3)*(abs(v-o)<8),v,va="center",fontsize=13,color="#b3282d" if z==2 else INK2,fontweight="bold" if z==2 else "normal")
     ax.set_title(s,loc="left",fontsize=15,fontweight="bold");ax.yaxis.grid(True,color="#ebeae4");ax.set_ylim(0,115);ax.set_xlim(2016.8,2026.6);ax.spines["left"].set_visible(False);ax.tick_params(length=0,labelsize=11.5);ax.tick_params(axis="x",pad=12);ax.set_xticks([2017,2019,2021,2023,2025])
 header(fig,.03,.97,"Only Notting Hill Gate has recovered as well as the Tube overall","Yearly entries and exits, with 2019 set to 100. Red: this station. Grey: all Tube stations.\nBethnal Green and Leytonstone are chosen for the residents they would help, not for growth.",size=20,gap=.058)
-fig.text(.03,.02,"How it is calculated: entries and exits in each year, divided by those in 2019, times 100. “All Tube stations” is the total for 264 stations counted every year.\nSource: TfL Annual Station Counts, 2017 to 2025 (crowding.data.tfl.gov.uk). TfL changed its counting method in 2024, after most of the fall.",fontsize=11,color=INK2,linespacing=1.35)
+fig.text(.03,.02,"How it is calculated: entries and exits in each year, divided by those in 2019, times 100. “All Tube stations” is the total for 264 stations counted every year.\nSource: TfL Annual Station Counts, 2017 to 2025 (crowding.data.tfl.gov.uk).\nTfL changed its counting method in 2024. Most of the fall came before that, but compare 2024 and 2025 with earlier years with care.",fontsize=11,color=INK2,linespacing=1.35)
 axs[0].set_ylabel("Index (2019 = 100)",fontsize=12)
 save(fig,"figure2")
 fig,ax=plt.subplots(figsize=(14,7),facecolor=SURF);ax.set_facecolor(SURF);fig.subplots_adjust(left=.15,right=.96,top=.775,bottom=.155)
