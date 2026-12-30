@@ -36,6 +36,7 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 - **No double counting:** the three stations are at least 6 km apart, so no resident is counted twice.
 - **Estimates:** residents are counted by census area (LSOA). A whole area is counted in or out by its centre.
 - **Close to the 1 km line:** one census area (E01035670, 4,279 residents) has its centre almost exactly 1 km from Bethnal Green. Without it, Bethnal Green would help 21,925 residents. It would rank third instead of first, and the three recommended stations would stay the same.
+- **Recalculated from the sources:** on 30 December 2026 the yearly footfall, the weekend percentages, and the resident counts for all eight leading stations were worked out again from the TfL and Census files. They match, apart from areas within a few metres of a 1 km line, which depend on how station locations are rounded. Counting one such area would raise Gants Hill to 21,618, still below the three recommended stations.
 - **Station checks:** the access status of all 101 stations was checked against TfL's step-free Tube guide (December 2026). Two were corrected: West Ruislip and Hounslow West.
 - **National Rail:** these stations count as step-free only when all their platforms are.
 - **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only residents more than 1 km from any step-free station are counted.

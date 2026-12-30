@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, Rectangle
 AR=1/cos(radians(51.53));kx=AR/111.32;ky=1/111.2
-fig,ax=plt.subplots(figsize=(15,9.9),facecolor=SURF);ax.set_facecolor("#eceff1");fig.subplots_adjust(left=.02,right=.98,top=.885,bottom=.105)
+fig,ax=plt.subplots(figsize=PAGE,facecolor=SURF);ax.set_facecolor("#eceff1");fig.subplots_adjust(left=LEFT,right=RIGHT,top=.866,bottom=.122)
 P=[tuple(map(float,p.split(","))) for p in open(DATA/"london_outline.csv").read().strip().split(";")]
 ax.fill(*zip(*P),color="#fdfdfc",ec="#c9c8c0",lw=1,zorder=0)
 X0,Y1,DX,DY=-.525,51.70,.01443,.00899                    # cells of about 1 km
@@ -41,10 +41,10 @@ h=[Line2D([],[],ls="",marker="o",ms=13,mfc=(.89,.29,.28,.25),mec=RED,mew=2.4),Li
 lg=ax.legend(h,["Within 1 km of a recommended station","Already step-free","Gap areas: many residents have no\nstep-free station within 1 km","Central line","Piccadilly line"],loc="lower left",bbox_to_anchor=(.452,.01),facecolor="white",edgecolor="none",framealpha=.95,fontsize=12,labelspacing=.6);lg.set_zorder(9)
 x0=.135;ax.plot([x0,x0+5*kx],[51.415]*2,color=INK,lw=2,zorder=9);ax.text(x0+2.5*kx,51.419,"5 km",ha="center",fontsize=11,zorder=9)
 ax.annotate("N",(.243,51.694),(.243,51.676),ha="center",fontsize=12,arrowprops=dict(arrowstyle="->",color=INK))
-ax.set_xlim(-.535,.262);ax.set_ylim(51.405,51.705);ax.set_aspect(AR);ax.set_xticks([]);ax.set_yticks([])
+ax.set_xlim(-.563,.29);ax.set_ylim(51.405,51.705);ax.set_aspect(AR);ax.set_xticks([]);ax.set_yticks([])
 for sp in ax.spines.values(): sp.set_visible(False)
 p=df.loc[PICKS]
-header(fig,.02,.975,f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help {p.new_firm.sum():,.0f} residents, including {p.new_firm_disabled.sum():,.0f} disabled residents",size=22,gap=.045)
-fig.text(.02,.016,"Gap areas are squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line), shown near the two lines only. They show where access\nis missing, not the exact area each station would help. Small white dots: other stations.\n"
- "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4.",fontsize=11,color=INK2,linespacing=1.35)
+header(fig,5,"Which three stations should TfL study next?",f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help {p.new_firm.sum():,.0f} residents, including {p.new_firm_disabled.sum():,.0f} disabled residents")
+note(fig,"Gap areas are squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line), shown near the two lines only. They show where access\nis missing, not the exact area each station would help. Small white dots: other stations.\n"
+ "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4.")
 save(fig,"figure5")

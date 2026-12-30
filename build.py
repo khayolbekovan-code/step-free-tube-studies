@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parent
 FIGS=ROOT/"figures"
 for s in("make_powerbi_data","figure1_access","figures2_and_3","figure4_gain","figure5_map"):
     subprocess.run([sys.executable,str(ROOT/"src"/f"{s}.py")],check=True)
-report=pymupdf.open(); W,H,M=842,595,14              # A4 landscape, small margin
+report=pymupdf.open(); W,H,M=842,595,0               # A4 landscape, each figure fills the page
 for n in range(1,6):
     shot=ROOT/"powerbi"/f"figure{n}.png"
     if n in(2,3) and shot.exists():

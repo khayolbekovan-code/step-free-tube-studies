@@ -50,9 +50,20 @@ PIC=["Heathrow Terminal 5","Heathrow Terminals 2 & 3","Hatton Cross","Hounslow W
 T4=["Heathrow Terminals 2 & 3","Heathrow Terminal 4","Hatton Cross"]
 UXB=["Uxbridge","Hillingdon","Ickenham","Ruislip","Ruislip Manor","Eastcote","Rayners Lane","South Harrow","Sudbury Hill","Sudbury Town","Alperton","Park Royal","North Ealing","Ealing Common","Acton Town"]
 assert set(CEN+EAL+HAI+PIC+T4+UXB)==set(df.index), set(df.index)^set(CEN+EAL+HAI+PIC+T4+UXB)
-def header(fig,x,y,title,sub,size=20,gap=.034):
-    fig.text(x,y,title,fontsize=size,fontweight="bold",va="top",linespacing=1.15)
-    fig.text(x,y-gap*(1+title.count("\n")),sub,fontsize=12.5,color=INK2,va="top",linespacing=1.3)
+PAGE=(15,10.6)                                                    # A4 landscape shape, the same for every figure
+LEFT,RIGHT=.035,.965
+def header(fig,n,question,title,sub):
+    """Question, headline and explanation, in the same place on every page."""
+    fig.text(LEFT,.968,f"Question {n}: {question}",fontsize=13,fontweight="bold",color="#b3282d",va="top")
+    fig.text(RIGHT,.968,f"Figure {n} of 5",fontsize=12,color=INK2,va="top",ha="right")
+    fig.text(LEFT,.939,title,fontsize=23,fontweight="bold",va="top")
+    fig.text(LEFT,.895,sub,fontsize=13,color=INK2,va="top",linespacing=1.35)
+def note(fig,text):
+    """Method and source note under a thin line, in the same place on every page."""
+    from matplotlib.lines import Line2D
+    top=.024+(text.count("\n")+1)*11*1.36/72/PAGE[1]+.012
+    fig.add_artist(Line2D([LEFT,RIGHT],[top,top],color="#cfcec6",lw=1))
+    fig.text(LEFT,.024,text,fontsize=11,color=INK2,linespacing=1.36,va="bottom")
 def halo(w=3): 
     import matplotlib.patheffects as pe
     return [pe.withStroke(linewidth=w,foreground=SURF)]
