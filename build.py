@@ -20,5 +20,7 @@ for n in range(1,6):
         page=pymupdf.open(FIGS/f"figure{n}.pdf"); made="Python"
     report.new_page(width=W,height=H).show_pdf_page(pymupdf.Rect(M,M,W-M,H-M),page,0)
     print(f"Figure {n}: {made}")
+LINK="github.com/khayolbekovan-code/step-free-tube-studies"      # make the address on the last page clickable
+for box in report[-1].search_for(LINK): report[-1].insert_link({"kind":pymupdf.LINK_URI,"from":box,"uri":"https://"+LINK})
 report.save(ROOT/"report.pdf",garbage=4,deflate=True)
 print("Built report.pdf: 5 figures, one per page")

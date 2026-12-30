@@ -50,5 +50,5 @@ for sp in ax.spines.values(): sp.set_visible(False)
 p=df.loc[PICKS]
 header(fig,5,"Which three stations should TfL study next?",f"Study {', '.join(PICKS[:-1])} and {PICKS[-1]} next",f"Together, step-free access there would help {p.new_firm.sum():,.0f} residents, including {p.new_firm_disabled.sum():,.0f} disabled residents")
 note(fig,"Gap areas are squares of about 1 km with at least 3,200 residents who have no step-free station within 1 km (straight line), shown near the two lines only. They show where access\nis missing, not the exact area each station would help. Step-free stations on other lines, such as Whitechapel near Bethnal Green, are counted but not drawn.\n"
- "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4.")
+ "Source: Census 2021 table TS038 (nomisweb.co.uk); TfL station data feed, 20 Oct 2026, and Unified API (api.tfl.gov.uk); National Rail station pages, Dec 2026; ONS boundary.\nContains National Statistics and OS data © Crown copyright. Disabled: under the Equality Act. Counting method: see Figure 4. Code and data: github.com/khayolbekovan-code/step-free-tube-studies")
 save(fig,"figure5")
