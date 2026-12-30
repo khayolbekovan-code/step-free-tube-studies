@@ -4,22 +4,21 @@ Transport for London (TfL) can study three stations on the Central and Piccadill
 
 **Recommendation: Bethnal Green, Leytonstone and Notting Hill Gate.** Step-free access there would help 74,231 residents who have no other step-free station within 1 km, including 9,368 disabled residents.
 
-![Map of the three recommended stations](figures/figure5.png)
-
 ## The five figures
 
 | | Question | Answer | Made in |
 |---|---|---|---|
-| 1 | Which stations have no step-free access? | 47 of 101 have none, and no plans for it | Python |
-| 2 | Has footfall recovered since the pandemic? | Only Notting Hill Gate matches the Tube overall | Python |
-| 3 | Are the stations busy at weekends too? | Notting Hill Gate and Bethnal Green hold up best | Python |
-| 4 | Where would access help the most residents? | At the three recommended stations | Python |
-| 5 | Which three, and why? | The map above | Python |
+| 1 | Where is step-free access still missing? | 47 of 101 have none, and no plans for it | Python |
+| 2 | Is today's footfall a long-standing pattern or a recent change? | Only Notting Hill Gate matches the Tube overall | Python |
+| 3 | Are the stations busy at weekends as well as on weekdays? | Notting Hill Gate and Bethnal Green hold up best | Python |
+| 4 | Which upgrades would reach people with no other option nearby? | At the three recommended stations | Python |
+| 5 | Which three stations should TfL study next? | Bethnal Green, Leytonstone and Notting Hill Gate | Python |
 
 ![Figure 1: which stations have step-free access](figures/figure1.png)
 ![Figure 2: footfall since 2017](figures/figure2.png)
 ![Figure 3: weekend use compared with weekdays](figures/figure3.png)
 ![Figure 4: who would gain access](figures/figure4.png)
+![Figure 5: map of the three recommended stations](figures/figure5.png)
 
 All five are in [report.pdf](report.pdf), one per page. Power BI versions of Figures 2 and 3 can replace the Python ones: see [powerbi/README.md](powerbi/README.md).
 
