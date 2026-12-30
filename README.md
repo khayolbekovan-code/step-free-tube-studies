@@ -35,6 +35,7 @@ All five are in [report.pdf](report.pdf), one per page. Power BI versions of Fig
 - **Distance:** 1 km is a straight line, not a walking route. Using 1.2 km gives the same three stations. At 800 m, Mile End replaces Leytonstone. Bethnal Green and Notting Hill Gate stay in the top three at all three distances.
 - **No double counting:** the three stations are at least 6 km apart, so no resident is counted twice.
 - **Estimates:** residents are counted by census area (LSOA). A whole area is counted in or out by its centre.
+- **Close to the 1 km line:** one census area (E01035670, 4,279 residents) has its centre almost exactly 1 km from Bethnal Green. Without it, Bethnal Green would help 21,925 residents. It would rank third instead of first, and the three recommended stations would stay the same.
 - **Station checks:** the access status of all 101 stations was checked against TfL's step-free Tube guide (December 2026). Two were corrected: West Ruislip and Hounslow West.
 - **National Rail:** these stations count as step-free only when all their platforms are.
 - **Whitechapel:** Bethnal Green is 0.9 km from this step-free station. Only residents more than 1 km from any step-free station are counted.

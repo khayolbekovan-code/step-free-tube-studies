@@ -20,7 +20,7 @@ strip(1,0,HAI,"Central: Hainault loop");strip(1,len(HAI)+2.8,EAL,"Central: Ealin
 strip(2,0,PIC,"Piccadilly: Heathrow to Cockfosters")
 strip(3,0,UXB,"Piccadilly: Uxbridge branch");strip(3,len(UXB)+2.8,T4,"Piccadilly: Terminal 4 loop")
 header(fig,.03,.975,f"{n['gap']} of {len(df)} stations have no step-free access and no plans for it",
- "Step-free means you can get from the street to the platform without using stairs or escalators.")
+ "Covers the Central and Piccadilly lines only, not the whole Tube. Step-free means you can get from the street to the platform without using stairs or escalators.")
 from matplotlib.lines import Line2D
 k=[Line2D([],[],ls="",ms=11,mew=2,**STY[g]) for g in("gap","programme","partial","free")]
 fig.legend(k,[f"No access, no plans ({n['gap']})",f"TfL is planning or building it ({n['programme']})",f"Only partly step-free ({n['partial']})",f"Step-free ({n['free']})"],loc="upper left",bbox_to_anchor=(.02,.905),ncol=4,frameon=False,fontsize=12.5,handletextpad=.3,columnspacing=2.2)
